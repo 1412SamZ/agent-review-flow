@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Flow · 可运行 Worktree Review Demo 架构</title>
+  <desc id="desc">Review CLI 冻结 base 和 head，按需创建 generic 与可选 baseline worktree。规则审查、领域审查、挑战者和验证门使用同一份 diff，输出统一状态、预算账本和可回放事件。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f9fc"/>
+      <stop offset="100%" stop-color="#edf3f8"/>
+    </linearGradient>
+    <linearGradient id="control" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#183b56"/>
+      <stop offset="100%" stop-color="#236477"/>
+    </linearGradient>
+    <linearGradient id="review" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f3ff"/>
+      <stop offset="100%" stop-color="#d9ecfa"/>
+    </linearGradient>
+    <linearGradient id="guard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#ffe6a4"/>
+    </linearGradient>
+    <linearGradient id="evidence" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9f8ed"/>
+      <stop offset="100%" stop-color="#d6f0dc"/>
+    </linearGradient>
+    <linearGradient id="artifact" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2edff"/>
+      <stop offset="100%" stop-color="#e4dafa"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#153047" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 12 6 0 12z" fill="#426579"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 12 6 0 12z" fill="#b46b2c"/>
+    </marker>
+    <style>
+      .heading { font: 700 29px Inter, "Noto Sans SC", sans-serif; fill: #102a43; }
+      .subtitle { font: 400 15px Inter, "Noto Sans SC", sans-serif; fill: #486276; }
+      .label { font: 700 16px Inter, "Noto Sans SC", sans-serif; fill: #12344a; }
+      .body { font: 400 13px Inter, "Noto Sans SC", sans-serif; fill: #355466; }
+      .small { font: 400 11px Inter, "Noto Sans SC", sans-serif; fill: #5d7280; }
+      .dark-label { font: 700 16px Inter, "Noto Sans SC", sans-serif; fill: #ffffff; }
+      .dark-body { font: 400 13px Inter, "Noto Sans SC", sans-serif; fill: #d9edf4; }
+      .box { stroke: #b9ced9; stroke-width: 1.5; rx: 16; filter: url(#shadow); }
+      .lane { stroke: #9ec5d8; stroke-width: 1.5; rx: 14; }
+      .flow { fill: none; stroke: #426579; stroke-width: 2.2; marker-end: url(#arrow); }
+      .return-flow { fill: none; stroke: #86a6b5; stroke-width: 2; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .accent-flow { fill: none; stroke: #b46b2c; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrow-accent); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#bg)"/>
+  <text x="60" y="58" class="heading">Agent Flow · 可运行 Worktree Review Demo 架构</text>
+  <text x="60" y="86" class="subtitle">当前实现：冻结 refs、按需隔离、证据分层短路、预算门控，以及可回放的状态与事件。</text>
+
+  <rect x="60" y="132" width="252" height="160" class="box" fill="#ffffff"/>
+  <text x="86" y="166" class="label">Review CLI / API</text>
+  <text x="86" y="194" class="body">repo · base · head</text>
+  <text x="86" y="218" class="body">spec · test command</text>
+  <text x="86" y="242" class="body">benchmark · allow-path</text>
+  <text x="86" y="266" class="body">diff-context · budgets</text>
+  <text x="86" y="286" class="small">所有边界显式输入</text>
+
+  <rect x="354" y="118" width="352" height="188" class="box" fill="url(#control)" stroke="#183b56"/>
+  <text x="384" y="154" class="dark-label">Review Orchestrator</text>
+  <text x="384" y="184" class="dark-body">解析并冻结 base_sha / head_sha</text>
+  <text x="384" y="208" class="dark-body">按需创建 generic / baseline</text>
+  <text x="384" y="232" class="dark-body">短路硬失败，保留 Challenger 证据</text>
+  <text x="384" y="256" class="dark-body">写 manifest / replay artifacts</text>
+  <text x="384" y="284" class="small" fill="#b6d7e7">keep_worktrees=false 时 finally 清理</text>
+
+  <rect x="750" y="118" width="330" height="188" class="box" fill="url(#guard)" stroke="#e0ba61"/>
+  <text x="778" y="154" class="label">Policy &amp; Evidence Guard</text>
+  <text x="778" y="184" class="body">严格 allow-path / changed-lines</text>
+  <text x="778" y="208" class="body">命令 error / timeout → BLOCKED</text>
+  <text x="778" y="232" class="body">测试、性能、证据必须可追溯</text>
+  <text x="778" y="256" class="body">max_tokens / max_wall_seconds</text>
+  <text x="778" y="284" class="small">低风险 rules；中高风险模型路由预留</text>
+
+  <rect x="1124" y="132" width="256" height="160" class="box" fill="url(#artifact)" stroke="#b5a1d5"/>
+  <text x="1150" y="166" class="label">Run Artifacts</text>
+  <text x="1150" y="194" class="body">manifest.json</text>
+  <text x="1150" y="218" class="body">findings.json · report.md</text>
+  <text x="1150" y="242" class="body">plan.json · state.json</text>
+  <text x="1150" y="266" class="body">events.jsonl · usage</text>
+  <text x="1150" y="286" class="small">可审计、可重放、可复核</text>
+
+  <path d="M312 212H354" class="flow"/>
+  <path d="M706 212H750" class="accent-flow"/>
+  <path d="M1080 212H1124" class="flow"/>
+
+  <rect x="60" y="356" width="1320" height="196" rx="20" fill="#ffffff" stroke="#c6d7df" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="88" y="388" class="label">Frozen diff snapshot · 同一 head_sha · worktree 按需创建</text>
+  <text x="88" y="410" class="small">domain 与 challenger 不再额外创建 worktree；它们读取冻结 diff / 结构化 finding</text>
+
+  <rect x="92" y="438" width="282" height="84" class="lane" fill="url(#review)"/>
+  <text x="116" y="470" class="label">Generic Rules</text>
+  <text x="116" y="494" class="body">security · correctness · performance</text>
+  <text x="116" y="514" class="small">命中 P0/P1 时短路低价值 lane</text>
+
+  <rect x="410" y="438" width="282" height="84" class="lane" fill="url(#review)"/>
+  <text x="434" y="470" class="label">Domain Rules（按需）</text>
+  <text x="434" y="494" class="body">只运行领域规则，不重复 generic</text>
+  <text x="434" y="514" class="small">增量复核可接收 Diff-of-Diff</text>
+
+  <rect x="728" y="438" width="282" height="84" class="lane" fill="url(#review)"/>
+  <text x="752" y="470" class="label">Challenger</text>
+  <text x="752" y="494" class="body">校验 finding 是否位于新增行</text>
+  <text x="752" y="514" class="small">confirmed / rejected，不做多数投票</text>
+
+  <rect x="1046" y="438" width="282" height="84" class="lane" fill="url(#guard)"/>
+  <text x="1070" y="470" class="label">Optional Baseline</text>
+  <text x="1070" y="494" class="body">仅 benchmark 时创建 base worktree</text>
+  <text x="1070" y="514" class="small">base / head benchmark 并行执行</text>
+
+  <path d="M530 306V356" class="flow"/>
+  <path d="M530 356L233 438" class="flow"/>
+  <path d="M530 356L551 438" class="flow"/>
+  <path d="M530 356L869 438" class="flow"/>
+  <path d="M530 356L1187 438" class="flow"/>
+
+  <rect x="60" y="620" width="300" height="182" class="box" fill="#ffffff"/>
+  <text x="88" y="656" class="label">Structured Findings</text>
+  <text x="88" y="684" class="body">severity · confidence · location</text>
+  <text x="88" y="708" class="body">trigger · evidence · proposed_fix</text>
+  <text x="88" y="732" class="body">confirmed / rejected / pending</text>
+  <text x="88" y="770" class="small">JSON 是事实来源，Markdown 是视图</text>
+
+  <rect x="404" y="620" width="300" height="182" class="box" fill="url(#evidence)" stroke="#9ac7a5"/>
+  <text x="432" y="656" class="label">Command &amp; Benchmark Gates</text>
+  <text x="432" y="684" class="body">tests：pass / fail / error</text>
+  <text x="432" y="708" class="body">minimality：path / line budget</text>
+  <text x="432" y="732" class="body">performance：base vs head median</text>
+  <text x="432" y="770" class="small">底层执行状态映射为工作流状态</text>
+
+  <rect x="748" y="620" width="300" height="182" class="box" fill="url(#artifact)" stroke="#b5a1d5"/>
+  <text x="776" y="656" class="label">ReplayStateMachine</text>
+  <text x="776" y="684" class="body">缺证据 → BLOCKED</text>
+  <text x="776" y="708" class="body">硬失败 + 预算 → REWORK</text>
+  <text x="776" y="732" class="body">超限 / 权限 → NEEDS_HUMAN</text>
+  <text x="776" y="770" class="small">迟到旧版本归档，不改变新状态</text>
+
+  <rect x="1092" y="620" width="288" height="182" class="box" fill="url(#control)" stroke="#183b56"/>
+  <text x="1120" y="656" class="dark-label">Verdict</text>
+  <text x="1120" y="686" class="dark-body">PASS · REWORK</text>
+  <text x="1120" y="712" class="dark-body">BLOCKED · NEEDS_HUMAN</text>
+  <text x="1120" y="750" class="dark-body">exit 0 仅对应 PASS</text>
+  <text x="1120" y="778" class="small" fill="#b6d7e7">下游只由 PASS 解锁</text>
+
+  <path d="M233 522V620" class="flow"/>
+  <path d="M551 522V620" class="flow"/>
+  <path d="M869 522V620" class="flow"/>
+  <path d="M1187 522V620" class="accent-flow"/>
+  <path d="M360 711H404" class="flow"/>
+  <path d="M704 711H748" class="flow"/>
+  <path d="M1048 711H1092" class="flow"/>
+
+  <rect x="60" y="850" width="1320" height="62" rx="12" class="box" fill="#ffffff"/>
+  <text x="88" y="878" class="label">Re-review / Budget</text>
+  <text x="88" y="900" class="body">Diff-of-Diff 只发送新增变化和未关闭 finding；Token、wall-time、route 与短路原因写入 manifest，worktree 异常路径由 finally 清理。</text>
+  <path d="M1236 802C1320 770 1360 670 1360 552V306H706" class="return-flow"/>
+  <text x="1260" y="566" class="small" transform="rotate(90 1260 566)">新版本重新冻结并复核</text>
+</svg>

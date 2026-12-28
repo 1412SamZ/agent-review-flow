@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Flow 协作与验收流程</title>
+  <desc id="desc">从目标和验收条件开始，经计划、执行、独立核验、精益复核和脚本裁决，最终进入通过、返工、阻断或人工决策。</desc>
+  <defs>
+    <style>
+      .title { font: 700 28px Inter, "Noto Sans SC", sans-serif; fill: #102a43; }
+      .label { font: 700 17px Inter, "Noto Sans SC", sans-serif; fill: #12344a; }
+      .body { font: 400 13px Inter, "Noto Sans SC", sans-serif; fill: #355466; }
+      .box { stroke: #9ec5d8; stroke-width: 1.5; rx: 14; }
+      .flow { fill: none; stroke: #426579; stroke-width: 2.5; marker-end: url(#arrow); }
+      .decision { stroke: #d49b4a; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 12 6 0 12z" fill="#426579"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="#f7f9fc"/>
+  <text x="50" y="52" class="title">Agent Flow · 协作与验收流程</text>
+  <text x="50" y="79" class="body">脚本持有状态写入权；Agent 交付版本化产物，独立证据决定是否放行。</text>
+
+  <rect x="50" y="130" width="180" height="100" class="box" fill="#ffffff"/>
+  <text x="75" y="165" class="label">目标与边界</text>
+  <text x="75" y="191" class="body">验收项 · 输入版本</text>
+  <text x="75" y="212" class="body">预算 · 写入范围</text>
+
+  <rect x="280" y="130" width="180" height="100" class="box" fill="#e8f3ff"/>
+  <text x="305" y="165" class="label">计划与派工</text>
+  <text x="305" y="191" class="body">依赖无环</text>
+  <text x="305" y="212" class="body">角色与证据责任人</text>
+
+  <rect x="510" y="130" width="180" height="100" class="box" fill="#e9f8ed"/>
+  <text x="535" y="165" class="label">执行者</text>
+  <text x="535" y="191" class="body">提交候选版本</text>
+  <text x="535" y="212" class="body">附带可定位证据</text>
+
+  <rect x="740" y="105" width="180" height="150" class="box" fill="#fff4d6"/>
+  <text x="765" y="140" class="label">独立复核</text>
+  <text x="765" y="169" class="body">核验者：逐项验证</text>
+  <text x="765" y="191" class="body">精益者：找更小方案</text>
+  <text x="765" y="213" class="body">交叉质询：引用编号</text>
+  <text x="765" y="235" class="body">客观争议交脚本验证</text>
+
+  <rect x="970" y="130" width="180" height="100" class="box decision" fill="#f2edff"/>
+  <text x="995" y="165" class="label">脚本裁决</text>
+  <text x="995" y="191" class="body">冻结状态与事件</text>
+  <text x="995" y="212" class="body">仅 PASS 解锁依赖</text>
+
+  <path d="M230 180h42" class="flow"/>
+  <path d="M460 180h42" class="flow"/>
+  <path d="M690 180h42" class="flow"/>
+  <path d="M920 180h42" class="flow"/>
+
+  <rect x="300" y="340" width="160" height="82" class="box" fill="#e9f8ed"/>
+  <text x="340" y="374" class="label">PASS</text>
+  <text x="325" y="399" class="body">放行下游依赖</text>
+  <rect x="520" y="340" width="160" height="82" class="box" fill="#fff4d6"/>
+  <text x="555" y="374" class="label">REWORK</text>
+  <text x="545" y="399" class="body">带反馈进入下一轮</text>
+  <rect x="740" y="340" width="160" height="82" class="box" fill="#ffe8e8"/>
+  <text x="775" y="374" class="label">BLOCKED</text>
+  <text x="760" y="399" class="body">补证据后再裁决</text>
+  <rect x="960" y="340" width="160" height="82" class="box" fill="#eee8ff"/>
+  <text x="985" y="374" class="label">NEEDS_HUMAN</text>
+  <text x="985" y="399" class="body">等待取舍或人工决定</text>
+
+  <path d="M1060 230v70h-680v35" class="flow"/>
+  <path d="M1060 230v70h-460v35" class="flow"/>
+  <path d="M1060 230v70h-240v35" class="flow"/>
+  <path d="M1060 230v105" class="flow"/>
+</svg>
